@@ -20,7 +20,7 @@ Nothing is trained here. The weights are DeepMind's.
 - **Model**: `GraphCast_small`, 1 degree, 13 pressure levels, trained on ERA5 from 1979 to 2015.
 - **Weather**: ERA5 from the public WeatherBench 2 archive. The way the archive is brought to 1 degree must match DeepMind's own sample
   file; the notebook checks this first.
-- **Climatology**: WeatherBench 2, 1990 to 2019, by day of year and hour, 1.5 degrees, interpolated to 1 degree.
+- **Climatology**: WeatherBench 2, 1990 to 2019, by day of year and hour, 0.25 degrees, every fourth point (see Changes).
 - **Test starts**: every Saturday of 2022 at 06 UTC, 1 January to 24 December, 52 forecasts of 40 steps (10 days).
 - **Tuning starts**: every second Saturday of 2021 at 06 UTC, 26 forecasts. Used only to fit the correction in H5.
 - Both years are outside the training years.
@@ -64,4 +64,8 @@ A 1 degree grid cannot hold the core of a tropical cyclone, so both numbers are 
 
 ## Changes
 
-None yet.
+- 2026-12-23, before scoring: the climatology was going to be the 1.5 degree file interpolated to 1 degree. On nine test hours that raised climatology's
+  error from 5.535 to 5.552 m/s, which would favour the model. The 0.25 degree file, sampled at the model's own points, replaces it.
+- 2026-12-23, before scoring: the way to 1 degree is settled. Every fourth point of the 0.25 degree archive equals DeepMind's sample exactly;
+  the archive's own 1 degree version (area averages) differs by 0.52 m/s in the 10 m u wind.
+- 2026-12-23, before scoring: the butterfly test also repeats the unperturbed 32-bit forecast, to measure how much the GPU alone changes a run.
