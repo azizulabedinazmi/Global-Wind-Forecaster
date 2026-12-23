@@ -1,0 +1,77 @@
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage{arxiv}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amsfonts}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage{doi}
+\usepackage{xcolor}
+\usepackage{cleveref}
+\usepackage{preprint}
+
+% Every result comes from the project's code: an export script writes
+% generated/numbers.tex (one \newcommand per number, letters-only names).
+% Never type a result by hand. \res{Name} prints a red [Name] if a macro is missing.
+\IfFileExists{generated/numbers.tex}{\input{generated/numbers.tex}}{}
+\newcommand{\res}[1]{\ifcsname #1\endcsname\csname #1\endcsname\else\textbf{\textcolor{red}{[#1]}}\fi}
+
+% Notes to the author: kept in the source, hidden in the PDF. \showdraftnotestrue shows them.
+\newif\ifshowdraftnotes
+\showdraftnotesfalse
+\newcommand{\draftnote}[1]{\ifshowdraftnotes\textcolor{ppsun}{[Draft note: #1]}\else\ignorespaces\fi}
+
+\title{Ten Days of Wind: How Far a Small Weather Model Can Be Trusted, and What It Leaves Out}
+
+\author{\href{https://orcid.org/0009-0003-5269-6900}{\includegraphics[scale=0.06]{logos/orcid.pdf}\hspace{1mm}Azizul Abedin Azmi}
+}
+
+\date{December 2026}
+
+\renewcommand{\headeright}{Preprint}
+\renewcommand{\undertitle}{Preprint}
+\renewcommand{\shorttitle}{Ten days of wind}
+\renewcommand{\ppsubtitle}{GraphCast small against the real 10 m wind of every week of 2022}
+\renewcommand{\ppcategory}{physics.ao-ph}
+\renewcommand{\pplinks}{%
+  \pplink{\faGithub}{https://github.com/azizulabedinazmi/Global-Wind-Forecaster}{Global-Wind-Forecaster}%
+  \qquad\pplink{\faKaggle}{https://www.kaggle.com/code/azizulabedinazmi/global-wind-forecaster}{Kaggle notebook}}
+\renewcommand{\ppkeywords}{weather forecasting; GraphCast; surface wind; ERA5; predictability; forecast verification}
+
+\hypersetup{
+  pdftitle={Ten Days of Wind: How Far a Small Weather Model Can Be Trusted, and What It Leaves Out},
+  pdfauthor={Azizul Abedin Azmi},
+  pdfkeywords={weather forecasting, GraphCast, surface wind, ERA5, predictability, forecast verification},
+}
+
+\begin{document}
+\ppfront{
+\maketitle
+\begin{abstract}
+ABSTRACT
+\end{abstract}
+}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_data}
+\input{sections/04_method}
+\input{sections/05_setup}
+\input{sections/06_results}
+\input{sections/07_analysis}
+\input{sections/08_limitations}
+\input{sections/09_conclusion}
+
+{\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+}
+
+\end{document}

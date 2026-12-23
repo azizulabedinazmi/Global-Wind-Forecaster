@@ -1,0 +1,36 @@
+\section{Method}\label{sec:method}
+
+\paragraph{Forecasts.}
+The predictor is built as in DeepMind's demo: the network inside a 16-bit cast, inside a normaliser that predicts changes over six hours, inside a loop that feeds each prediction back as
+input. Forty passes give ten days. The target template holds only NaN, so the model never sees the weather it is asked to predict. The test set is 52 forecasts, one from every
+Saturday of 2022 at 06~UTC. A further 26, from every second Saturday of 2021, serve only to fit the correction below.
+
+\paragraph{Scores.}
+The error at a lead time is the vector RMSE of the 10\,m wind,
+\begin{equation}
+  \mathrm{RMSE} = \Bigl(\overline{(u-u^{*})^2 + (v-v^{*})^2}\Bigr)^{1/2},
+\end{equation}
+where the bar is an area-weighted mean over the globe and over starts, and the star marks ERA5. We compare it with persistence (the wind at the start, unchanged) and climatology. The
+\emph{useful horizon} is the last lead time up to which the forecast's RMSE is below climatology's at every step. It is read in steps of six hours and cannot exceed the ten days we ran. Three
+regions are scored alone: the tropics (20$^\circ$S to 20$^\circ$N) and the northern and southern extratropics poleward of 20$^\circ$.
+
+\paragraph{Fading.}
+RMSE cannot tell a storm in the wrong place from a storm that is missing. We therefore also compare the area where the wind reaches 10, 15 and 20\,m/s with the same area in ERA5, and the energy
+of the wind by wavenumber along latitude circles between 30$^\circ$ and 60$^\circ$ in both hemispheres.
+
+\paragraph{The free correction.}
+A forecast that has lost its skill should say less. We pull it towards climatology $c$ with one number per lead time $\ell$,
+\begin{equation}
+  \hat{f}_\ell = c + w_\ell\,(f_\ell - c), \qquad
+  w_\ell = \frac{\overline{(f_\ell-c)\cdot(o_\ell-c)}}{\overline{|f_\ell-c|^2}},
+\end{equation}
+the least-squares weight on the 2021 forecasts, with $o$ the observed wind. This removes the conditional bias in the decomposition of \citet{murphy1989}. It costs one multiplication.
+
+\paragraph{The butterfly test.}
+We add a Gaussian warm spot of standard deviation 300\,km at Dhaka to the temperature at every level and at 2\,m, at both input times, with a peak of 0.01, 0.1 or 1\,K. The area-weighted RMS
+difference from the unchanged forecast measures its effect. These runs use 32-bit arithmetic, because 16-bit rounding could erase a small change. Two controls are included: the unchanged forecast run
+twice, and the same forecast in the demo's 16-bit format. There are four starts, the first Saturday of January, April, July and October 2022.
+
+\paragraph{Uncertainty.}
+Forecasts from neighbouring weeks are alike, so we resample blocks of four consecutive starts~\citep{kunsch1989}, 2,000 times, and report 95\% percentile intervals. Methods are
+compared on the same resamples.

@@ -1,0 +1,18 @@
+\section{Data and model}\label{sec:data}
+
+\paragraph{The model.}
+GraphCast~\citep{lam2023} is a graph neural network with an encode-process-decode design. It maps the state of the atmosphere at two moments, six hours apart, to the state six
+hours later. We use \texttt{GraphCast\_small}, the released 1$^\circ$ version with 13 pressure levels and 36 million parameters, trained on ERA5 from 1979 to 2015. We change
+nothing and train nothing. The code is the public WeatherNext package~\citep{weathernext}, pinned to one commit.
+
+\paragraph{The weather.}
+ERA5~\citep{hersbach2020} gives the starting states and the truth. We read it from the public WeatherBench~2 archive~\citep{rasp2024} one chunk at a time. All test and tuning dates
+lie after the training years.
+
+\paragraph{A trap in the 1$^\circ$ grid.}
+The archive offers ERA5 at 0.25$^\circ$ and, ready-made, at 1$^\circ$. The ready-made file averages areas; the sample that DeepMind publishes with the model does not. For all
+13 input fields of that sample, taking every fourth point of the 0.25$^\circ$ grid reproduces it exactly, with a largest difference of zero. The ready-made file differs by
+\AreaRms{}\,m/s in the 10\,m west-east wind. We use every fourth point throughout, for inputs, truth and climatology. Feeding the model the smoother file would have run without any warning.
+
+\paragraph{Climatology.}
+The reference forecast is the WeatherBench~2 climatology: the mean 10\,m wind of 1990 to 2019 for each day of the year and hour, at 0.25$^\circ$, sampled at the same points.

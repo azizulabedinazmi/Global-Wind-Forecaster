@@ -1,0 +1,7 @@
+\section{Hypotheses fixed in advance}\label{sec:setup}
+
+We wrote down six claims with their pass rules and committed them to the project's repository before scoring any forecast. H1: the global useful horizon is at least 7 days, and so is the lower end of its interval. H2:
+at day 10 the area with wind of 15\,m/s or more is at least 25\% smaller than in ERA5. H3: the tropics lose skill before both extratropical regions, in at least 95\% of resamples. H4: the
+day-5 error in the northern extratropics is at least 20\% larger for starts in December to February than in June to August. H5: the free correction lowers the day-10 error by at least 5\%. H6: a
+0.1\,K warm spot changes the day-10 wind by less than 10\% of the forecast error. H2, H4 and H5 also require an interval that excludes no effect. Three details changed after the first version of the plan, all before scoring:
+the climatology went from 1.5$^\circ$ to 0.25$^\circ$ because interpolation would have favoured the model, the sampling of the grid was settled by the check in \cref{sec:data}, and the repeated control run was added.

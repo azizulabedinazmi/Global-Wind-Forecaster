@@ -1,0 +1,117 @@
+% preprint.sty: two-column arXiv preprint style (first used for the ThermoWalk paper, 2026).
+% Load after arxiv.sty (G. Kour, MIT licence). Only standard CTAN packages are used.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preprint}[2026/12/05 two-column arXiv preprint style]
+
+% ---------------------------------------------------------------- colours (Okabe-Ito, as in the figures)
+\RequirePackage{xcolor}
+\definecolor{ppaccent}{HTML}{0072B2}  % blue
+\definecolor{ppsun}{HTML}{E69F00}     % orange
+\definecolor{ppink}{HTML}{1B2633}
+\definecolor{ppgrey}{HTML}{5B6B7D}
+\definecolor{pptint}{HTML}{F1F6FB}
+\definecolor{pprule}{HTML}{C9D6E3}
+
+% ---------------------------------------------------------------- fonts: Times-like text and matching math
+\RequirePackage{newtxtext}
+\RequirePackage{newtxmath}
+
+% ---------------------------------------------------------------- page: wider text block for two columns
+\AtBeginDocument{%
+  \newgeometry{letterpaper, top=0.85in, bottom=0.9in, left=0.72in, right=0.72in,
+    headheight=14pt, headsep=14pt, footskip=26pt}%
+  \setlength{\columnsep}{0.25in}%
+}
+% coloured links, no boxes (hyperref is loaded before this package)
+\hypersetup{colorlinks=true, linkcolor=ppaccent, citecolor=ppaccent,
+  urlcolor=ppaccent, filecolor=ppaccent}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+
+% running head: short title left, "Preprint" right, thin accent rule
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ppgrey}\shorttitle}
+\fancyhead[R]{\footnotesize\scshape\color{ppgrey}\headeright}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrule}{{\color{pprule}\hrule height 0.5pt}}
+\fancypagestyle{ppfirst}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\footnotesize\thepage}%
+  \renewcommand{\headrule}{}%
+}
+
+% ---------------------------------------------------------------- headings
+\RequirePackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\color{ppink}}%
+  {\textcolor{ppaccent}{\thesection}}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{ppink}}%
+  {\textcolor{ppaccent}{\thesubsection}}{0.5em}{}
+\titleformat{\subsubsection}[runin]{\normalfont\normalsize\bfseries\itshape}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{2.2ex plus 0.6ex minus 0.3ex}{0.9ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus 0.4ex minus 0.2ex}{0.6ex}
+\titlespacing*{\subsubsection}{0pt}{1.0ex plus 0.3ex}{0.6em}
+
+% ---------------------------------------------------------------- captions, lists, tables
+\RequirePackage[font=small, labelfont={bf,color=ppaccent}, labelsep=period,
+  skip=5pt, justification=justified, singlelinecheck=true]{caption}
+\RequirePackage{enumitem}
+\setlist{nosep, leftmargin=*, topsep=2pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\pprowtint}{\rowcolor{pptint}}  % light band for alternate table rows
+
+% ---------------------------------------------------------------- front matter
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{fontawesome5}
+\newcommand{\ppsubtitle}{}
+\newcommand{\pplinks}{}
+\newcommand{\ppkeywords}{}
+\newcommand{\ppcategory}{}
+
+% Title block (replaces arxiv.sty's): accent bars, title, subtitle, authors, link row.
+\renewcommand{\@maketitle}{%
+  \vbox{%
+    \hsize\textwidth \linewidth\hsize
+    {\color{ppaccent}\hrule height 2.2pt}\vskip 1.5pt
+    {\color{ppsun}\hrule height 0.8pt}
+    \vskip 7pt
+    {\footnotesize\scshape\color{ppgrey}\undertitle
+      \ifx\ppcategory\@empty\else\enspace\textbar\enspace\ppcategory\fi\hfill\@date\par}
+    \vskip 12pt
+    \centering
+    {\LARGE\bfseries\color{ppink}\@title\par}
+    \ifx\ppsubtitle\@empty\else\vskip 5pt{\large\itshape\color{ppgrey}\ppsubtitle\par}\fi
+    \vskip 12pt
+    {\normalsize\def\And{\quad}\@author\par}
+    \ifx\pplinks\@empty\else\vskip 6pt{\small\pplinks\par}\fi
+    \vskip 10pt
+  }%
+}
+
+% Abstract: tinted box with an accent rule on the left; keywords at its foot.
+\renewenvironment{abstract}{%
+  \begin{tcolorbox}[enhanced, breakable=false, colback=pptint, colframe=pptint,
+    boxrule=0pt, arc=1.5pt, left=10pt, right=10pt, top=7pt, bottom=7pt,
+    borderline west={2.2pt}{0pt}{ppaccent}]
+  \small\noindent{\bfseries\color{ppaccent}Abstract.}\enspace\ignorespaces
+}{%
+  \ifx\ppkeywords\@empty\else
+    \par\vskip 5pt{\footnotesize\noindent\textbf{\color{ppaccent}Keywords:}\enspace\ppkeywords\par}\fi
+  \end{tcolorbox}%
+}
+
+% Full-width front matter above the two columns: \ppfront{\maketitle\begin{abstract}..\end{abstract}}
+\newcommand{\ppfront}[1]{\twocolumn[{#1\vskip 6pt}]\thispagestyle{ppfirst}}
+
+% A small labelled link with an icon, for \pplinks
+\newcommand{\pplink}[3]{{\color{ppgrey}#1}\,\href{#2}{#3}}
+
+% Highlighted key-result box (one per paper, used sparingly)
+\newtcolorbox{ppkeybox}[1][]{enhanced, colback=white, colframe=ppaccent!60,
+  boxrule=0.6pt, arc=1.5pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fonttitle=\small\bfseries, coltitle=white, colbacktitle=ppaccent, title={#1}}
+
+\endinput

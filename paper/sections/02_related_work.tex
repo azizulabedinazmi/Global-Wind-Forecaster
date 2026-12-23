@@ -1,0 +1,18 @@
+\section{Related work}\label{sec:related}
+
+\paragraph{Learned weather models.}
+Weather forecasts by physical simulation have improved steadily for decades~\citep{bauer2015}. Models trained on reanalysis data now compete with them. \citet{keisler2022} showed that a graph neural
+network on a 1$^\circ$ grid can forecast the global atmosphere, Pangu-Weather~\citep{bi2023} and GraphCast~\citep{lam2023} did so at 0.25$^\circ$, and GenCast~\citep{price2025} produces
+probabilistic forecasts. WeatherBench~\citep{rasp2020} and WeatherBench~2~\citep{rasp2024} gave the field common data, baselines and scores. We use that data and those baselines, and study the smallest released
+GraphCast because it is the one that people without a large computer can run.
+
+\paragraph{What the scores hide.}
+\citet{benbouallegue2024} compared Pangu-Weather with the operational model of the European Centre for Medium-Range Weather Forecasts and found similar accuracy, but overly smooth fields.
+\citet{bonavita2024} concluded that Pangu-Weather, FourCastNet and GraphCast do not properly reproduce weather below the synoptic scale. For Storm Ciar\'an, \citet{charltonperez2024} found that four learned models captured the
+large-scale structure of the cyclone and all of them underestimated its peak winds. We measure the same loss for the small model as an area of missing strong wind, over a full year.
+
+\paragraph{The limit of prediction.}
+\citet{lorenz1963} showed that small differences in the starting state can grow until two forecasts have nothing in common, and \citet{lorenz1969} argued that a flow with many scales has a finite range of prediction that better
+observations cannot extend. Simulations put that limit at a little over two weeks in the middle latitudes~\citep{zhang2019,judt2020} and beyond 20 days in the tropics~\citep{judt2020}. \citet{selz2023} perturbed a
+learned model by small amounts and found that it lacks the fast early growth that sets the limit. Our butterfly test repeats their question on another model with a local perturbation, and adds
+the rounding error of the 16-bit arithmetic in which the model normally runs.
