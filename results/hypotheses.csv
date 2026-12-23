@@ -1,0 +1,7 @@
+hypothesis,claim,value,lo,hi,passed
+H1,global useful horizon at least 7 days,8.0000,7.7500,8.2500,True
+H2,day-10 area of 15 m/s wind at least 25% smaller,-0.3962,-0.4422,-0.3512,True
+H3,tropics lose skill before both extratropics (days),-2.2500,-2.5000,-2.0000,False
+H4,northern winter / summer day-5 error at least 1.20,1.2038,1.1209,1.2947,True
+H5,correction lowers day-10 error by at least 5%,-0.1580,-0.1647,-0.1509,True
+H6,0.1 K spot changes day-10 wind by less than 10% of the error,0.0025,0.0016,0.0030,True

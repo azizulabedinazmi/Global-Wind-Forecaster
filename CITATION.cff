@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below and credit Azizul Abedin Azmi."
+type: software
+title: "Global Wind Forecaster: how many days can you trust the wind of a small AI weather model?"
+authors:
+  - family-names: "Azmi"
+    given-names: "Azizul Abedin"
+    orcid: "https://orcid.org/0009-0003-5269-6900"
+version: 1.0.0
+date-released: "2026-12-23"
+license: MIT
+repository-code: "https://github.com/azizulabedinazmi/Global-Wind-Forecaster"
+url: "https://global-wind-forecaster.vercel.app"
+keywords:
+  - weather forecasting
+  - GraphCast
+  - surface wind
+  - ERA5
+  - predictability
+  - forecast verification
