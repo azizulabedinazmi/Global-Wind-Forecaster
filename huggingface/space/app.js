@@ -133,6 +133,7 @@ let last = '', req = 0, clock = 0;
 function loop(ms) {
   const dt = Math.min(.5, (ms - clock) / 1000 || 0); clock = ms;
   if (S.playing) { S.t += dt * 2.2; // ten days in 18 seconds
+    if (S.view === 'butterfly' && !S.held) S.lon -= dt * 7; // follow the change westwards
     if (S.t >= 40) { S.t = 40; play(false); } S.dirty = true; hud(); }
   const v = [S.lat, S.lon, S.zoom, cw, ch, S.view].join(), moved = v !== last; if (S.dirty || moved) { drawGlobe(); if (moved || S.lined) { drawLines(); S.lined = false; } last = v; S.dirty = false; } drawWind(moved); requestAnimationFrame(loop);
 }
@@ -140,17 +141,17 @@ function play(on) { S.playing = on; $('play').textContent = on ? '❚❚' : '▶
 async function show(view, scene = S.scene, turn = true) {
   const id = ++req; S.view = view; S.scene = scene; const s = D.scenes[scene]; for (const b of document.querySelectorAll('[role=tab]')) { const on = b.id === 't-' + view; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; $('p-' + b.id.slice(2)).hidden = !on; }
   [...$('scenes').children].forEach((b, i) => b.setAttribute('aria-pressed', i === scene)); $('split').hidden = view !== 'compare'; $('time').hidden = mapOnly(); $('side').classList.toggle('tall', mapOnly()); $('spotname').hidden = view === 'live';
-  $('story').textContent = s.day ? `${s.title} hit ${s.place} on ${new Date(s.day).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}. This forecast was made five days before. Strongest wind near landfall that day: ${s.forecast_max} m/s in the forecast, ${s.real_max} m/s in ERA5. Both are far below the gusts people felt, because the grid is about 100 km wide.` : 'The first ten days of 2022. Winter storms cross the North Atlantic while the forecast slowly loses them.';
+  $('story').textContent = s.day ? `${s.title} reached ${s.place.replace(/^(?=Isle|Barishal)/, 'the ')} on ${new Date(s.day).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}. This forecast was made five days before. Strongest wind within 500 km of landfall that day: ${s.forecast_max} m/s in the forecast, ${s.real_max} m/s in ERA5. Both are far below the gusts people felt, because the grid is about 100 km wide.` : 'The first ten days of 2022. On day 5 the forecast has the big North Atlantic storm almost right. By day 10 the storm is in the wrong place.';
   $('load').firstChild.textContent = 'Loading the wind…'; const slow = setTimeout(() => $('load').classList.remove('off'), 350);
   let n; try { n = view === 'compare' ? { a: await load(s.id + '_ai'), b: await load(s.id + '_real'), step: D.step, mode: 0 } : mapOnly() ? { a: horizon = await load('horizon', 'png'), step: 1, mode: 1 } : { a: await load('butterfly'), step: .05, mode: 2 }; } catch (e) { clearTimeout(slow); $('load').classList.remove('off'); $('load').firstChild.textContent = 'The wind did not load. Check your connection and reload.'; throw e; }
   clearTimeout(slow); if (id !== req) return; now = n; $('load').classList.add('off'); parts.forEach(p => p.age = 1e9);
-  if (turn) { play(false); if (view === 'compare') { S.lat = s.day ? s.lat * .8 : s.lat; S.lon = s.lon; S.zoom = s.day ? 1.7 : 1; S.t = 0; S.moved = false; S.split = cx / cw; placeSplit(); } if (view === 'butterfly') { S.lat = 25; S.lon = 90; S.zoom = 1; S.t = 0; } if (view === 'trust') S.zoom = 1; if (view === 'live') { S.t = 0; S.spot ||= [23.8, 90.4]; S.lat = S.spot[0] * .8; S.lon = S.spot[1]; } if (!calm && !mapOnly()) play(true); }
+  if (turn) { play(false); if (view === 'compare') { S.lat = s.day ? s.lat * .8 : s.lat; S.lon = s.lon; S.zoom = s.day ? 1.7 : 1; S.t = 0; S.moved = false; S.split = cx / cw; placeSplit(); } if (view === 'butterfly') { S.lat = 25; S.lon = 90; S.zoom = 1; S.t = 0; S.held = false; } if (view === 'trust') S.zoom = 1; if (view === 'live') { S.t = 0; S.spot ||= [23.8, 90.4]; S.lat = S.spot[0] * .8; S.lon = S.spot[1]; } if (!calm && !mapOnly()) play(true); }
   history.replaceState(null, '', view === 'compare' ? '#' + s.id : '#' + view); S.dirty = S.lined = true; hud();
 }
 function zoom(k) { S.zoom = Math.min(6, Math.max(.7, S.zoom * k)); }
 function events() {
   const g = $('gl'), P = new Map(); let moved = 0, pinch = 0;
-  g.onpointerdown = e => { g.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; pinch = 0; g.classList.add('drag'); };
+  g.onpointerdown = e => { S.held = true; g.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; pinch = 0; g.classList.add('drag'); };
   g.onpointermove = e => { const q = P.get(e.pointerId); if (!q) return; const dx = e.clientX - q[0], dy = e.clientY - q[1]; P.set(e.pointerId, [e.clientX, e.clientY]); moved += Math.abs(dx) + Math.abs(dy);
     if (P.size === 2) { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoom(d / pinch); pinch = d; return; } S.lon -= dx / R / RAD; S.lat = Math.max(-89, Math.min(89, S.lat + dy / R / RAD)); };
   g.onpointerup = g.onpointercancel = e => { P.delete(e.pointerId); pinch = 0; g.classList.remove('drag'); if (moved < 6 && e.type === 'pointerup') { S.spot = unproject(e.clientX, e.clientY); if (!S.spot) $('spotname').textContent = 'Tap the globe to read the wind anywhere.'; S.dirty = S.lined = true; spot(); } };
@@ -166,7 +167,7 @@ function events() {
 (async () => {
   if (!initGL()) { $('load').firstChild.textContent = 'This globe needs WebGL 2, which this browser does not offer.'; return; }
   D = await (await fetch('data.json')).json(); D.scenes.forEach((s, i) => { const b = document.createElement('button'); b.textContent = s.title; b.onclick = () => show('compare', i); $('scenes').append(b); });
-  const h = D.horizon, B = D.butterfly, e = D.butterfly_error[39]; $('trusttext').textContent = `Over the whole planet it is ${days(h.global)} days, measured on 52 weekly forecasts of 2022. In the tropics it is ${days(h.tropics)}. Single spots are noisy: treat the map as a guide.`;
+  const h = D.horizon, B = D.butterfly, e = D.butterfly_error[39]; $('trusttext').textContent = `Over the whole planet it is ${days(h.global)} days, measured on 52 weekly forecasts of 2022. In the tropics it is ${h.tropics >= 10 ? 'at least 10, where the forecast ends' : days(h.tropics)}. I expected the tropics to fail first; they lasted longest. Single spots are noisy: treat the map as a guide.`;
   $('bflytext').textContent = `After ten days the change is ${B['1.0K'][39].toPrecision(2)} m/s on average, and the forecast's real error is ${e.toFixed(1)} m/s. Warming by only 0.01 °C changes it by ${B['0.01K'][39].toPrecision(2)} m/s.`;
   resize(); events(); const k = location.hash.slice(1), i = D.scenes.findIndex(s => s.id === k); await show(['trust', 'butterfly', 'live'].includes(k) ? k : 'compare', Math.max(0, i)); requestAnimationFrame(loop);
 })().catch(e => { console.error(e); $('load').classList.remove('off'); $('load').firstChild.textContent = 'Something went wrong while loading. Please reload.'; });
