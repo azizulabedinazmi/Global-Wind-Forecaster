@@ -69,3 +69,6 @@ A 1 degree grid cannot hold the core of a tropical cyclone, so both numbers are 
 - 2026-12-23, before scoring: the way to 1 degree is settled. Every fourth point of the 0.25 degree archive equals DeepMind's sample exactly;
   the archive's own 1 degree version (area averages) differs by 0.52 m/s in the 10 m u wind.
 - 2026-12-23, before scoring: the butterfly test also repeats the unperturbed 32-bit forecast, to measure how much the GPU alone changes a run.
+- 2026-12-23, before scoring: matrix products now run in full 32-bit precision. A four-step trial of the January start on a laptop GPU showed that a
+  plain repeat differed by 0.0018 m/s after six hours, about as much as the 0.01 K and 0.1 K spots, because newer GPUs shorten 32-bit matrix products by
+  default. With full precision the repeat differs by 0.000005 m/s and the two spots by 0.00006 and 0.0006 m/s. The rule for H6 is unchanged.

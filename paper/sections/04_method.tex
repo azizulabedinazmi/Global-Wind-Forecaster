@@ -28,7 +28,8 @@ the least-squares weight on the 2021 forecasts, with $o$ the observed wind. This
 
 \paragraph{The butterfly test.}
 We add a Gaussian warm spot of standard deviation 300\,km at Dhaka to the temperature at every level and at 2\,m, at both input times, with a peak of 0.01, 0.1 or 1\,K. The area-weighted RMS
-difference from the unchanged forecast measures its effect. These runs use 32-bit arithmetic, because 16-bit rounding could erase a small change. Two controls are included: the unchanged forecast run
+difference from the unchanged forecast measures its effect. These runs use 32-bit arithmetic, because 16-bit rounding could erase a small change. Matrix products are also forced to full precision: recent GPUs shorten them by default, and in a trial
+that alone moved the wind as much as a 0.1\,K spot did. Two controls are included: the unchanged forecast run
 twice, and the same forecast in the demo's 16-bit format. There are four starts, the first Saturday of January, April, July and October 2022.
 
 \paragraph{Uncertainty.}
