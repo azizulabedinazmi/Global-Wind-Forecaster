@@ -1,0 +1,22 @@
+\section{Introduction}\label{sec:intro}
+
+A forecast of the wind over the whole planet, ten days long, now takes about a minute on a free graphics card. Google DeepMind published GraphCast~\citep{lam2023} with its trained
+weights, including a small version with a grid of 1$^\circ$, and a demo that anyone can run. The demo makes one forecast, from 1 January 2022, and shows that the error grows (\cref{fig:globe}).
+
+One forecast cannot say what that error means. An error of 4\,m/s may be excellent over the Southern Ocean and useless over the equator. The natural
+yardstick is climatology, the average wind for the place, date and hour: once a forecast is worse than that, it has nothing left to say. We therefore ran the model from every Saturday of 2022
+and asked for how many days it beats climatology, what goes wrong as it gets longer, whether a correction that costs nothing can help, and whether a tiny change at the start grows. We fixed six hypotheses before scoring any forecast. Our contributions:
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_globe.pdf}
+  \caption{The demo's forecast from 1 January 2022 against the wind that really blew. The storm of day 5 is nearly right. Ten days ahead the forecast still looks like weather, but not like the weather that came.}
+  \label{fig:globe}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{A useful range.} The small model beats climatology for \HorizonModel{} days over the globe. We had predicted that the tropics would fail first. They lasted longest, past the ten days we ran (\cref{sec:results}).
+  \item \textbf{What goes wrong.} Mostly the wind is in the wrong place. The strongest winds also fade: at day 10 the area with 15\,m/s or more is \absval{\AreaFifteenDayTen} too small.
+  \item \textbf{A free correction and its price.} One number per lead time lowers the day-10 error by \absval{\Gain}, and removes \absval{\AreaBlendDayTen} of the strong wind (\cref{sec:analysis}).
+  \item \textbf{A butterfly test with controls.} A 0.1\,K warm spot over Dhaka changes the day-10 wind by \BflyShareTenth{} of the forecast error. The 16-bit arithmetic of the demo changes it by \BflyShareHalf.
+\end{enumerate}

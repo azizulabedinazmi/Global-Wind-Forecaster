@@ -1,0 +1,163 @@
+\begin{thebibliography}{19}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Lam et~al.(2023)Lam, Sanchez-Gonzalez, Willson, Wirnsberger,
+  Fortunato, Alet, Ravuri, Ewalds, et~al.]{lam2023}
+Remi Lam, Alvaro Sanchez-Gonzalez, Matthew Willson, Peter Wirnsberger, Meire
+  Fortunato, Ferran Alet, Suman Ravuri, Timo Ewalds, et~al.
+\newblock {Learning skillful medium-range global weather forecasting}.
+\newblock \emph{Science}, 382\penalty0 (6677):\penalty0 1416--1421, 2023.
+\newblock \doi{10.1126/science.adi2336}.
+
+\bibitem[Bauer et~al.(2015)Bauer, Thorpe, and Brunet]{bauer2015}
+Peter Bauer, Alan Thorpe, and Gilbert Brunet.
+\newblock {The quiet revolution of numerical weather prediction}.
+\newblock \emph{Nature}, 525\penalty0 (7567):\penalty0 47--55, 2015.
+\newblock \doi{10.1038/nature14956}.
+
+\bibitem[Keisler(2022)]{keisler2022}
+Ryan Keisler.
+\newblock {Forecasting Global Weather with Graph Neural Networks}.
+\newblock \emph{arXiv preprint arXiv:2202.07575}, 2022.
+
+\bibitem[Bi et~al.(2023)Bi, Xie, Zhang, Chen, Gu, and Tian]{bi2023}
+Kaifeng Bi, Lingxi Xie, Hengheng Zhang, Xin Chen, Xiaotao Gu, and Qi~Tian.
+\newblock {Accurate medium-range global weather forecasting with 3D neural
+  networks}.
+\newblock \emph{Nature}, 619\penalty0 (7970):\penalty0 533--538, 2023.
+\newblock \doi{10.1038/s41586-023-06185-3}.
+
+\bibitem[Price et~al.(2025)Price, Sanchez-Gonzalez, Alet, Andersson, El-Kadi,
+  Masters, Ewalds, Stott, et~al.]{price2025}
+Ilan Price, Alvaro Sanchez-Gonzalez, Ferran Alet, Tom~R. Andersson, Andrew
+  El-Kadi, Dominic Masters, Timo Ewalds, Jacklynn Stott, et~al.
+\newblock {Probabilistic weather forecasting with machine learning}.
+\newblock \emph{Nature}, 637\penalty0 (8044):\penalty0 84--90, 2025.
+\newblock \doi{10.1038/s41586-024-08252-9}.
+
+\bibitem[Rasp et~al.(2020)Rasp, Dueben, Scher, Weyn, Mouatadid, and
+  Thuerey]{rasp2020}
+Stephan Rasp, Peter~D. Dueben, Sebastian Scher, Jonathan~A. Weyn, Soukayna
+  Mouatadid, and Nils Thuerey.
+\newblock {WeatherBench: A Benchmark Data Set for Data-Driven Weather
+  Forecasting}.
+\newblock \emph{Journal of Advances in Modeling Earth Systems}, 12\penalty0
+  (11):\penalty0 e2020MS002203, 2020.
+\newblock \doi{10.1029/2020ms002203}.
+
+\bibitem[Rasp et~al.(2024)Rasp, Hoyer, Merose, Langmore, Battaglia, Russell,
+  Sanchez-Gonzalez, Yang, et~al.]{rasp2024}
+Stephan Rasp, Stephan Hoyer, Alexander Merose, Ian Langmore, Peter Battaglia,
+  Tyler Russell, Alvaro Sanchez-Gonzalez, Vivian Yang, et~al.
+\newblock {WeatherBench 2: A Benchmark for the Next Generation of Data-Driven
+  Global Weather Models}.
+\newblock \emph{Journal of Advances in Modeling Earth Systems}, 16\penalty0
+  (6):\penalty0 e2023MS004019, 2024.
+\newblock \doi{10.1029/2023ms004019}.
+
+\bibitem[Ben~Bouall{\`e}gue et~al.(2024)Ben~Bouall{\`e}gue, Clare, Magnusson,
+  Gascón, Maier-Gerber, Janoušek, Rodwell, Pinault,
+  et~al.]{benbouallegue2024}
+Zied Ben~Bouall{\`e}gue, Mariana C.~A. Clare, Linus Magnusson, Estibaliz
+  Gascón, Michael Maier-Gerber, Martin Janoušek, Mark Rodwell, Florian
+  Pinault, et~al.
+\newblock {The Rise of Data-Driven Weather Forecasting: A First Statistical
+  Assessment of Machine Learning--Based Weather Forecasts in an
+  Operational-Like Context}.
+\newblock \emph{Bulletin of the American Meteorological Society}, 105\penalty0
+  (6):\penalty0 E864--E883, 2024.
+\newblock \doi{10.1175/bams-d-23-0162.1}.
+
+\bibitem[Bonavita(2024)]{bonavita2024}
+Massimo Bonavita.
+\newblock {On Some Limitations of Current Machine Learning Weather Prediction
+  Models}.
+\newblock \emph{Geophysical Research Letters}, 51\penalty0 (12):\penalty0
+  e2023GL107377, 2024.
+\newblock \doi{10.1029/2023gl107377}.
+
+\bibitem[Charlton-Perez et~al.(2024)Charlton-Perez, Dacre, Driscoll, Gray,
+  Harvey, Harvey, Hunt, Lee, et~al.]{charltonperez2024}
+Andrew~J. Charlton-Perez, Helen~F. Dacre, Simon Driscoll, Suzanne~L. Gray, Ben
+  Harvey, Natalie~J. Harvey, Kieran M.~R. Hunt, Robert~W. Lee, et~al.
+\newblock {Do AI models produce better weather forecasts than physics-based
+  models? A quantitative evaluation case study of Storm Ciar{\'a}n}.
+\newblock \emph{npj Climate and Atmospheric Science}, 7\penalty0 (1):\penalty0
+  93, 2024.
+\newblock \doi{10.1038/s41612-024-00638-w}.
+
+\bibitem[Lorenz(1963)]{lorenz1963}
+Edward~N. Lorenz.
+\newblock {Deterministic Nonperiodic Flow}.
+\newblock \emph{Journal of the Atmospheric Sciences}, 20\penalty0 (2):\penalty0
+  130--141, 1963.
+\newblock \doi{10.1175/1520-0469(1963)020<0130:dnf>2.0.co;2}.
+
+\bibitem[Lorenz(1969)]{lorenz1969}
+Edward~N. Lorenz.
+\newblock {The predictability of a flow which possesses many scales of motion}.
+\newblock \emph{Tellus A: Dynamic Meteorology and Oceanography}, 21\penalty0
+  (3):\penalty0 289, 1969.
+\newblock \doi{10.3402/tellusa.v21i3.10086}.
+
+\bibitem[Zhang et~al.(2019)Zhang, Sun, Magnusson, Buizza, Lin, Chen, and
+  Emanuel]{zhang2019}
+Fuqing Zhang, Y.~Qiang Sun, Linus Magnusson, Roberto Buizza, Shian-Jiann Lin,
+  Jan-Huey Chen, and Kerry Emanuel.
+\newblock {What Is the Predictability Limit of Midlatitude Weather?}
+\newblock \emph{Journal of the Atmospheric Sciences}, 76\penalty0 (4):\penalty0
+  1077--1091, 2019.
+\newblock \doi{10.1175/jas-d-18-0269.1}.
+
+\bibitem[Judt(2020)]{judt2020}
+Falko Judt.
+\newblock {Atmospheric Predictability of the Tropics, Middle Latitudes, and
+  Polar Regions Explored through Global Storm-Resolving Simulations}.
+\newblock \emph{Journal of the Atmospheric Sciences}, 77\penalty0 (1):\penalty0
+  257--276, 2020.
+\newblock \doi{10.1175/jas-d-19-0116.1}.
+
+\bibitem[Selz and Craig(2023)]{selz2023}
+T.~Selz and G.~C. Craig.
+\newblock {Can Artificial Intelligence-Based Weather Prediction Models Simulate
+  the Butterfly Effect?}
+\newblock \emph{Geophysical Research Letters}, 50\penalty0 (20):\penalty0
+  e2023GL105747, 2023.
+\newblock \doi{10.1029/2023gl105747}.
+
+\bibitem[{Google DeepMind}(2026)]{weathernext}
+{Google DeepMind}.
+\newblock {WeatherNext: code for GraphCast, GenCast and WeatherNext 2}.
+\newblock \url{https://github.com/google-deepmind/weathernext}, 2026.
+\newblock Commit fc3087e, 17 December 2026.
+
+\bibitem[Hersbach et~al.(2020)Hersbach, Bell, Berrisford, Hirahara,
+  Hor{\'a}nyi, Mu{\~n}oz-Sabater, Nicolas, Peubey, et~al.]{hersbach2020}
+Hans Hersbach, Bill Bell, Paul Berrisford, Shoji Hirahara, Andr{\'a}s
+  Hor{\'a}nyi, Joaquín Mu{\~n}oz-Sabater, Julien Nicolas, Carole Peubey,
+  et~al.
+\newblock {The ERA5 global reanalysis}.
+\newblock \emph{Quarterly Journal of the Royal Meteorological Society},
+  146\penalty0 (730):\penalty0 1999--2049, 2020.
+\newblock \doi{10.1002/qj.3803}.
+
+\bibitem[Murphy and Epstein(1989)]{murphy1989}
+Allan~H. Murphy and Edward~S. Epstein.
+\newblock {Skill Scores and Correlation Coefficients in Model Verification}.
+\newblock \emph{Monthly Weather Review}, 117\penalty0 (3):\penalty0 572--582,
+  1989.
+\newblock \doi{10.1175/1520-0493(1989)117<0572:ssacci>2.0.co;2}.
+
+\bibitem[Kunsch(1989)]{kunsch1989}
+Hans~R. Kunsch.
+\newblock {The Jackknife and the Bootstrap for General Stationary
+  Observations}.
+\newblock \emph{The Annals of Statistics}, 17\penalty0 (3):\penalty0
+  1217--1241, 1989.
+\newblock \doi{10.1214/aos/1176347265}.
+
+\end{thebibliography}

@@ -1,0 +1,17 @@
+\section{Conclusion}\label{sec:conclusion}
+
+The small GraphCast, free and quick enough for a hobby computer, gives useful wind for \HorizonModel{} days on average and for at least ten in the tropics. After that its weather still looks like weather, but it is in the wrong place, and \absval{\AreaFifteenDayTen} of the strong wind is
+missing. A single number per lead time repairs the average error and removes the storms.
+
+For anyone running the demo, three habits follow. Print climatology beside the error, or the error means nothing. Report the area of strong wind beside the RMSE, because a correction can improve one and destroy the other. And switch to full precision before
+asking what a small change does.
+
+\section*{AI-use disclosure}
+Claude (Opus 5.6, Anthropic), accessed through Claude Code, was used to write and debug code, run experiments under the author's supervision, check references against their DOI records, generate figures, and draft and edit
+parts of the manuscript. The author directed the work and takes full responsibility for the content.
+
+\section*{Code and data availability}
+\newcommand{\web}[1]{\href{https://#1}{\nolinkurl{#1}}}
+Notebook, research plan, results and paper sources (MIT): \web{github.com/azizulabedinazmi/Global-Wind-Forecaster}. The same notebook runs on Kaggle: \web{kaggle.com/code/azizulabedinazmi/global-wind-forecaster}. All forecasts (CC BY 4.0):
+\web{kaggle.com/datasets/azizulabedinazmi/global-wind-forecaster-runs}. The globe: \web{global-wind-forecaster.vercel.app}. Model weights: Google DeepMind, CC BY 4.0. ERA5: contains modified Copernicus Climate Change Service information; neither the European Commission nor
+ECMWF is responsible for any use of it.

@@ -7,6 +7,8 @@
 \usepackage{hyperref}
 \usepackage{url}
 \usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
 \usepackage{amsmath,amsfonts}
 \usepackage{microtype}
 \usepackage{graphicx}
@@ -22,6 +24,9 @@
 % Never type a result by hand. \res{Name} prints a red [Name] if a macro is missing.
 \IfFileExists{generated/numbers.tex}{\input{generated/numbers.tex}}{}
 \newcommand{\res}[1]{\ifcsname #1\endcsname\csname #1\endcsname\else\textbf{\textcolor{red}{[#1]}}\fi}
+
+% \absval{\Gain}: the size of a signed number, for sentences that already say "smaller" or "lower".
+\DeclareRobustCommand{\absval}[1]{{\renewcommand{\ensuremath}[1]{}#1}}
 
 % Notes to the author: kept in the source, hidden in the PDF. \showdraftnotestrue shows them.
 \newif\ifshowdraftnotes
@@ -55,7 +60,13 @@
 \ppfront{
 \maketitle
 \begin{abstract}
-ABSTRACT
+Google DeepMind gives away a small version of its weather model GraphCast that forecasts ten days of global wind in about a minute on a free graphics card. The usual demo runs it once. We run it from every
+Saturday of 2022 and score the 10\,m wind against ERA5, with six hypotheses fixed in advance. The model beats the average wind for the date for \HorizonModel{} days (95\% interval \HorizonModelLo{} to \HorizonModelHi). We
+predicted that the tropics would lose skill first. They kept it longest, and were still ahead of the average at day 10, where our forecasts end. After a week the wind is mostly in the wrong place: the correlation
+of its departures from normal falls to \CorrTen{} at day 10 while their size stays at \ActivityTen{} of the real one. The strongest wind also fades, with \absval{\AreaFifteenDayTen} of the area above 15\,m/s missing at day 10. Pulling the
+forecast towards the average with one number per lead time lowers the day-10 error by \absval{\Gain}, but removes \absval{\AreaBlendDayTen} of that strong wind, which the error score does not show. Warming the air over Dhaka by 0.1\,K
+changes the day-10 wind by only \BflyShareTenth{} of the forecast error; the change grows, but slowly and in proportion to its size. Rounding to the demo's 16-bit numbers changes it by \BflyShareHalf. Five of the six hypotheses passed.
+One notebook reproduces every number, and an interactive globe shows forecast and reality side by side.
 \end{abstract}
 }
 
@@ -69,7 +80,7 @@ ABSTRACT
 \input{sections/08_limitations}
 \input{sections/09_conclusion}
 
-{\small
+{\footnotesize\setlength{\bibsep}{0pt plus 0.3pt}
 \bibliographystyle{unsrtnat}
 \bibliography{references}
 }

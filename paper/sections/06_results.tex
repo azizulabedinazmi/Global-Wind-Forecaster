@@ -1,0 +1,94 @@
+\section{Results}\label{sec:results}
+
+\begin{ppkeybox}[Key result]
+\small GraphCast small beats the average wind for the date for \HorizonModel{} days. In the tropics it still does so at day 10, where our forecasts end. By then \absval{\AreaFifteenDayTen} of the strong-wind area is missing. The correction that lowers
+the day-10 error by \absval{\Gain} removes almost all of the rest.
+\end{ppkeybox}
+
+\begin{table}[!t]
+  \centering
+  \caption{Error of the 10\,m wind (vector RMSE, m/s) by lead time in days, and useful horizon in days. Forecasts stop at day 10.}
+  \label{tab:scores}
+  \footnotesize
+  \setlength{\tabcolsep}{3.6pt}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    & 1 & 3 & 5 & 7 & 10 & Horizon \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textbf{Globe}} \\
+    \pprowtint GraphCast small & \ErrModelOne & \ErrModelThree & \ErrModelFive & \ErrModelSeven & \ErrModelTen & \HorizonModel \\
+    + correction & \ErrBlendOne & \ErrBlendThree & \ErrBlendFive & \ErrBlendSeven & \ErrBlendTen & $\geq$10 \\
+    \pprowtint Climatology & \ErrClimatologyOne & \ErrClimatologyThree & \ErrClimatologyFive & \ErrClimatologySeven & \ErrClimatologyTen & -- \\
+    Persistence & \ErrPersistenceOne & \ErrPersistenceThree & \ErrPersistenceFive & \ErrPersistenceSeven & \ErrPersistenceTen & \HorizonPersistence \\
+    \midrule \multicolumn{7}{@{}l}{\textbf{Tropics}} \\
+    \pprowtint GraphCast small & \ErrModelTropicsOne & \ErrModelTropicsThree & \ErrModelTropicsFive & \ErrModelTropicsSeven & \ErrModelTropicsTen & $\geq$10 \\
+    + correction & \ErrBlendTropicsOne & \ErrBlendTropicsThree & \ErrBlendTropicsFive & \ErrBlendTropicsSeven & \ErrBlendTropicsTen & $\geq$10 \\
+    \pprowtint Climatology & \ErrClimatologyTropicsOne & \ErrClimatologyTropicsThree & \ErrClimatologyTropicsFive & \ErrClimatologyTropicsSeven & \ErrClimatologyTropicsTen & -- \\
+    Persistence & \ErrPersistenceTropicsOne & \ErrPersistenceTropicsThree & \ErrPersistenceTropicsFive & \ErrPersistenceTropicsSeven & \ErrPersistenceTropicsTen & \HorizonPersistenceTropics \\
+    \midrule \multicolumn{7}{@{}l}{\textbf{Northern extratropics}} \\
+    \pprowtint GraphCast small & \ErrModelNorthOne & \ErrModelNorthThree & \ErrModelNorthFive & \ErrModelNorthSeven & \ErrModelNorthTen & \HorizonModelNorth \\
+    + correction & \ErrBlendNorthOne & \ErrBlendNorthThree & \ErrBlendNorthFive & \ErrBlendNorthSeven & \ErrBlendNorthTen & $\geq$10 \\
+    \pprowtint Climatology & \ErrClimatologyNorthOne & \ErrClimatologyNorthThree & \ErrClimatologyNorthFive & \ErrClimatologyNorthSeven & \ErrClimatologyNorthTen & -- \\
+    Persistence & \ErrPersistenceNorthOne & \ErrPersistenceNorthThree & \ErrPersistenceNorthFive & \ErrPersistenceNorthSeven & \ErrPersistenceNorthTen & \HorizonPersistenceNorth \\
+    \midrule \multicolumn{7}{@{}l}{\textbf{Southern extratropics}} \\
+    \pprowtint GraphCast small & \ErrModelSouthOne & \ErrModelSouthThree & \ErrModelSouthFive & \ErrModelSouthSeven & \ErrModelSouthTen & \HorizonModelSouth \\
+    + correction & \ErrBlendSouthOne & \ErrBlendSouthThree & \ErrBlendSouthFive & \ErrBlendSouthSeven & \ErrBlendSouthTen & $\geq$10 \\
+    \pprowtint Climatology & \ErrClimatologySouthOne & \ErrClimatologySouthThree & \ErrClimatologySouthFive & \ErrClimatologySouthSeven & \ErrClimatologySouthTen & -- \\
+    Persistence & \ErrPersistenceSouthOne & \ErrPersistenceSouthThree & \ErrPersistenceSouthFive & \ErrPersistenceSouthSeven & \ErrPersistenceSouthTen & \HorizonPersistenceSouth \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\Cref{tab:scores} gives the errors and \cref{tab:verdicts} the hypotheses. Five of six passed, one of them by a hair.
+
+\begin{table}[H]
+  \centering
+  \caption{Hypotheses fixed before scoring, and outcomes. Brackets are 95\% intervals, except for H6, where they are the smallest and largest of four starts.}
+  \label{tab:verdicts}
+  \footnotesize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.29\linewidth}lc@{}}
+    \toprule
+    & Claim (bar) & Result & Outcome \\
+    \midrule
+    H1 & Useful for a week\newline($\geq7$ days) & \HorizonModel{} [\HorizonModelLo, \HorizonModelHi] & \VerdictHOne \\
+    \pprowtint H2 & Strong wind fades\newline($\leq-25\%$) & \Fade{} [\FadeLo, \FadeHi] & \VerdictHTwo \\
+    H3 & Tropics fail first\newline($>0$ days) & $\leq$\,\TropicGap{} [\TropicGapLo, \TropicGapHi] & \VerdictHThree \\
+    \pprowtint H4 & Winter is harder\newline($\geq1.20$) & \SeasonExact{} [\SeasonExactLo, \SeasonExactHi] & \VerdictHFour \\
+    H5 & Correction helps\newline($\leq-5\%$) & \Gain{} [\GainLo, \GainHi] & \VerdictHFive \\
+    \pprowtint H6 & 0.1\,K changes little\newline($<10\%$) & \BflyShareTenth{} [\BflyShareTenthLo, \BflyShareTenthHi] & \VerdictHSix \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{H1: eight useful days.}
+The error grows from \ErrModelOne\,m/s at day 1 to \ErrModelFive\,m/s at day 5 and passes climatology after day \HorizonModel{} (\cref{fig:error}). At day 10 the forecast is \ModelVsClimTen{} worse than the average for the date. Assuming that the wind stays as it is
+fails after half a day.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig_fade.pdf}
+  \caption{Left: area of strong wind in the forecast compared with ERA5. The dashed line is the corrected forecast. Right: energy of the 10\,m wind by wavenumber between 30$^\circ$ and 60$^\circ$ in both hemispheres.}
+  \label{fig:fade}
+\end{figure*}
+
+\paragraph{H3: the tropics last longest.}
+We expected the tropics to lose skill first, and in none of the 2,000 resamples did they. The forecast is still better than climatology there at day 10, at least \TropicLead{} days longer than in the southern extratropics. Because
+our forecasts stop at day 10, this gap is a lower bound. The start gives a hint of why we guessed wrong. Relative to climatology, the tropics are the worst region at day 1: the error is \RelTropicsOne{} of climatology's, against \RelNorthOne{} in the north and
+\RelSouthOne{} in the south. From then on the tropical error grows slowly, to \RelTropicsTen{} at day 10. Simulations with physical models had already found a longer range in the tropics~\citep{judt2020}, and a model that learned
+from data shows the same order.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig_horizon.pdf}
+  \caption{Useful horizon at every place: days for which the forecast beats climatology. Squared errors are averaged over about 9$^\circ\times9^\circ$ first. Yellow means ten days or more.}
+  \label{fig:horizon}
+\end{figure}
+
+\paragraph{Where on Earth.}
+\Cref{fig:horizon} maps the horizon. It is ten days or more over \ShareTen{} of the globe, at least seven over \ShareSeven, and never below \CellMin. The estimate for Dhaka is ten or more, for London and New York \CityLondon, for Sydney \CitySydney. Single
+cells rest on 52 forecasts and are noisy even after smoothing.
+
+\paragraph{H4: winter errors are larger, winter skill is not lower.}
+The northern day-5 error is \SeasonExact{} times larger for winter starts than for summer starts. The bar was 1.20, so this passes by \mbox{0.004}, and the interval includes values below the bar. It also needs a second look. Climatology's own error is \SeasonClim{} times larger in winter,
+because winter winds vary more. Measured against climatology, the model does better in winter (\WinterVsClim{} of climatology's error) than in summer (\SummerVsClim).

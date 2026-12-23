@@ -1,0 +1,66 @@
+\section{What goes wrong after a week}\label{sec:analysis}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.77\textwidth]{figures/fig_butterfly.pdf}
+  \caption{The butterfly test. Left: RMS change of the 10\,m wind after each change to the start, against the real forecast error, averaged over four starts. Right: change at day 10 for the 1\,K spot, start of 1 January 2022.}
+  \label{fig:butterfly}
+\end{figure*}
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.64\textwidth]{figures/fig_storms.pdf}
+  \caption{Four storms of 2022, in ERA5 (top) and forecast five days ahead (bottom), at the hour of ERA5's strongest wind on the landfall day. The highest forecast wind quoted in the text can fall at another hour of that day.}
+  \label{fig:storms}
+\end{figure*}
+
+\paragraph{Mostly the wrong place.}
+If the forecast faded towards the average, its departures from climatology would shrink. They hardly do: their size is \ActivityOne{} of the real one at day 1 and still \ActivityTen{} at day 10. What collapses is their agreement with
+reality. The correlation of the departures falls from \CorrOne{} at day 1 to \CorrFive{} at day 5 and \CorrTen{} at day 10. The forecast keeps making weather, but in the wrong place (\cref{tab:fade}).
+
+\begin{table}[!ht]
+  \centering
+  \caption{What changes with lead time. Departures are from climatology. Areas, energy and speed are differences from ERA5, and energy is by waves around the globe at 30$^\circ$ to 60$^\circ$.}
+  \label{tab:fade}
+  \footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    & Day 1 & Day 5 & Day 10 \\
+    \midrule
+    Size of departures (1 = real) & \ActivityOne & \ActivityFive & \ActivityTen \\
+    \pprowtint Correlation of departures & \CorrOne & \CorrFive & \CorrTen \\
+    Area $\geq10$\,m/s & \AreaTenDayOne & \AreaTenDayFive & \AreaTenDayTen \\
+    \pprowtint Area $\geq15$\,m/s & \AreaFifteenDayOne & \AreaFifteenDayFive & \AreaFifteenDayTen \\
+    Area $\geq15$\,m/s, corrected & \AreaBlendDayOne & \AreaBlendDayFive & \AreaBlendDayTen \\
+    \pprowtint Area $\geq20$\,m/s & \AreaTwentyDayOne & \AreaTwentyDayFive & \AreaTwentyDayTen \\
+    Energy, waves 1 to 10 & \SpecLargeOne & \SpecLargeFive & \SpecLargeTen \\
+    \pprowtint Energy, waves 11 to 30 & \SpecMidOne & \SpecMidFive & \SpecMidTen \\
+    Energy, waves 31 to 120 & \SpecSmallOne & \SpecSmallFive & \SpecSmallTen \\
+    \pprowtint Mean wind speed & \SpeedOne & \SpeedFive & \SpeedTen \\
+    Correction weight $w$ & \BlendOne & \BlendFive & \BlendTen \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{H2: the strongest wind does fade.}
+The extremes behave differently (\cref{fig:fade}, left). The area with 10\,m/s or more is \absval{\AreaTenDayTen} too small at day 10, the area with 15\,m/s or more \absval{\AreaFifteenDayTen} and the area with 20\,m/s or more \absval{\AreaTwentyDayTen}. For 15\,m/s, \absval{\AreaFifteenDayOne}
+is already missing at day 1. The spectrum points the same way (\cref{fig:fade}, right). In the shortest waves, 31 to 120 around the globe, the forecast has \absval{\SpecSmallOne} too little energy at day 1, and \absval{\SpecSmallTen} at day 10. Most of the small-scale loss
+therefore happens on the first day and does not build up.
+
+\paragraph{H5: the correction and its price.}
+The fitted weight stays near one for three days, then falls to \BlendFive{} at day 5 and \BlendTen{} at day 10. In 2022 this lowers the day-10 error from \ErrModelTen{} to \ErrBlendTen\,m/s, which turns a forecast that is worse than climatology into one that is
+\absval{\BlendVsClimTen} better. The gain comes from hedging. From day \BlendWorseFrom{} on, the corrected forecast has less strong wind than the raw one, and at day 10 it has lost \absval{\AreaBlendDayTen} of the area with 15\,m/s or more. It is the better forecast of an ordinary day and
+useless as a storm warning. RMSE alone would have reported only the gain.
+
+\paragraph{H6: the butterfly.}
+The three warm spots over Dhaka behave almost identically apart from their size (\cref{fig:butterfly}). Each grows about \BflyGrowTenth-fold between day 1 and day 10, and ten times more warmth gives ten times more change. The 0.1\,K spot ends at \BflyTenthTen\,m/s, or \BflyShareTenth{} of the
+forecast error, and the 1\,K spot at \BflyWholeTen\,m/s, or \BflyShareWhole. So the model does amplify small changes, but slowly and in proportion. It shows no sign of the fast early growth of very small errors that limits real forecasts, in line with \citet{selz2023}.
+
+The controls matter here. Running the same forecast twice on the same GPU changes the day-10 wind by \BflyAgainTen\,m/s, well below the smallest spot. Running it in the demo's 16-bit format changes it by \BflyHalfTen\,m/s, or \BflyShareHalf{} of the error. That
+is a small push everywhere at every step, not a spot at the start, so the two are not directly comparable. It does mean that small changes drown in the format the demo uses.
+
+\paragraph{Four storms.}
+\Cref{fig:storms} shows four storms from forecasts started five days before landfall. The highest wind within 500\,km of landfall was \EuniceFc\,m/s in the forecast against \EuniceReal{} in ERA5 for Eunice, \NanmadolFc{} against \NanmadolReal{} for Nanmadol, \IanFc{} against \IanReal{} for
+Ian and \SitrangFc{} against \SitrangReal{} for Sitrang. All four are too weak, and Nanmadol only just. We chose these storms by name, so they illustrate the fading and do not measure it. People on the ground felt far stronger wind than either number, because a 1$^\circ$ grid cannot
+hold the core of such a storm.

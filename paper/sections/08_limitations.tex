@@ -1,0 +1,11 @@
+\section{Limitations}\label{sec:limits}
+
+\paragraph{One year, one model.} All scores come from 52 starts in 2022 of a single model. The intervals reflect the week-to-week spread within that year, not the difference between years. Horizons are capped at the ten days we ran.
+
+\paragraph{A kind start.} The forecasts begin from ERA5, which also uses observations made after the start time and serves as the truth. A live forecast has no such help, so real use would give shorter horizons.
+
+\paragraph{No physical model beside it.} We compare with climatology and persistence only. The results do not say whether the small GraphCast is better or worse than an operational forecast at the same grid.
+
+\paragraph{RMSE punishes boldness.} A sharp forecast in the wrong place is punished twice and a smooth one once. The model was trained on squared error, which favours smooth fields, and the correction exploits the same preference. This is why we report areas of strong wind too.
+
+\paragraph{The butterfly test is small.} It uses four starts, one place and one shape of perturbation, in temperature only. The growth we saw could differ for changes in moisture or wind.
